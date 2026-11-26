@@ -1,0 +1,415 @@
+{
+ "exportFormatVersion": 2,
+ "containerVersion": {
+  "accountId": "0",
+  "containerId": "0",
+  "container": {
+   "accountId": "0",
+   "containerId": "0",
+   "name": "Teacher Stella",
+   "usageContext": [
+    "WEB"
+   ]
+  },
+  "tag": [
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "1",
+    "name": "GA4 - Tag do Google",
+    "type": "googtag",
+    "firingTriggerId": [
+     "2147479553"
+    ],
+    "parameter": [
+     {
+      "type": "template",
+      "key": "tagId",
+      "value": "{{CONST - GA4 Measurement ID}}"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "2",
+    "name": "GA4 - Evento whatsapp_click",
+    "type": "gaawe",
+    "firingTriggerId": [
+     "11"
+    ],
+    "parameter": [
+     {
+      "type": "template",
+      "key": "measurementIdOverride",
+      "value": "{{CONST - GA4 Measurement ID}}"
+     },
+     {
+      "type": "template",
+      "key": "eventName",
+      "value": "whatsapp_click"
+     },
+     {
+      "type": "list",
+      "key": "eventSettingsTable",
+      "list": [
+       {
+        "type": "map",
+        "map": [
+         {
+          "type": "template",
+          "key": "parameter",
+          "value": "button_location"
+         },
+         {
+          "type": "template",
+          "key": "parameterValue",
+          "value": "{{DLV - button_location}}"
+         }
+        ]
+       },
+       {
+        "type": "map",
+        "map": [
+         {
+          "type": "template",
+          "key": "parameter",
+          "value": "button_text"
+         },
+         {
+          "type": "template",
+          "key": "parameterValue",
+          "value": "{{DLV - button_text}}"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "tagId": "3",
+    "name": "GA4 - Eventos de interação",
+    "type": "gaawe",
+    "firingTriggerId": [
+     "12"
+    ],
+    "parameter": [
+     {
+      "type": "template",
+      "key": "measurementIdOverride",
+      "value": "{{CONST - GA4 Measurement ID}}"
+     },
+     {
+      "type": "template",
+      "key": "eventName",
+      "value": "{{Event}}"
+     },
+     {
+      "type": "list",
+      "key": "eventSettingsTable",
+      "list": [
+       {
+        "type": "map",
+        "map": [
+         {
+          "type": "template",
+          "key": "parameter",
+          "value": "button_location"
+         },
+         {
+          "type": "template",
+          "key": "parameterValue",
+          "value": "{{DLV - button_location}}"
+         }
+        ]
+       },
+       {
+        "type": "map",
+        "map": [
+         {
+          "type": "template",
+          "key": "parameter",
+          "value": "video_title"
+         },
+         {
+          "type": "template",
+          "key": "parameterValue",
+          "value": "{{DLV - video_title}}"
+         }
+        ]
+       },
+       {
+        "type": "map",
+        "map": [
+         {
+          "type": "template",
+          "key": "parameter",
+          "value": "feedback_index"
+         },
+         {
+          "type": "template",
+          "key": "parameterValue",
+          "value": "{{DLV - feedback_index}}"
+         }
+        ]
+       },
+       {
+        "type": "map",
+        "map": [
+         {
+          "type": "template",
+          "key": "parameter",
+          "value": "activity_title"
+         },
+         {
+          "type": "template",
+          "key": "parameterValue",
+          "value": "{{DLV - activity_title}}"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "trigger": [
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "triggerId": "11",
+    "name": "CE - whatsapp_click (número configurado)",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "template",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "template",
+        "key": "arg1",
+        "value": "^whatsapp_click$"
+       }
+      ]
+     }
+    ],
+    "filter": [
+     {
+      "type": "EQUALS",
+      "parameter": [
+       {
+        "type": "template",
+        "key": "arg0",
+        "value": "{{DLV - whatsapp_configured}}"
+       },
+       {
+        "type": "template",
+        "key": "arg1",
+        "value": "true"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "triggerId": "12",
+    "name": "CE - interações",
+    "type": "CUSTOM_EVENT",
+    "customEventFilter": [
+     {
+      "type": "MATCH_REGEX",
+      "parameter": [
+       {
+        "type": "template",
+        "key": "arg0",
+        "value": "{{_event}}"
+       },
+       {
+        "type": "template",
+        "key": "arg1",
+        "value": "^(instagram_click|video_open|feedback_open|activity_click)$"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "variable": [
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "1",
+    "name": "DLV - button_location",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "integer",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "boolean",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "template",
+      "key": "name",
+      "value": "button_location"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "2",
+    "name": "DLV - button_text",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "integer",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "boolean",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "template",
+      "key": "name",
+      "value": "button_text"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "3",
+    "name": "DLV - video_title",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "integer",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "boolean",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "template",
+      "key": "name",
+      "value": "video_title"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "4",
+    "name": "DLV - feedback_index",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "integer",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "boolean",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "template",
+      "key": "name",
+      "value": "feedback_index"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "5",
+    "name": "DLV - whatsapp_configured",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "integer",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "boolean",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "template",
+      "key": "name",
+      "value": "whatsapp_configured"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "20",
+    "name": "CONST - GA4 Measurement ID",
+    "type": "c",
+    "parameter": [
+     {
+      "type": "template",
+      "key": "value",
+      "value": "G-XXXXXXXXXX"
+     }
+    ]
+   },
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "variableId": "9",
+    "name": "DLV - activity_title",
+    "type": "v",
+    "parameter": [
+     {
+      "type": "integer",
+      "key": "dataLayerVersion",
+      "value": "2"
+     },
+     {
+      "type": "boolean",
+      "key": "setDefaultValue",
+      "value": "false"
+     },
+     {
+      "type": "template",
+      "key": "name",
+      "value": "activity_title"
+     }
+    ]
+   }
+  ],
+  "builtInVariable": [
+   {
+    "accountId": "0",
+    "containerId": "0",
+    "type": "EVENT",
+    "name": "Event"
+   }
+  ]
+ }
+}
